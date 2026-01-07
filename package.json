@@ -1,0 +1,30 @@
+{
+  "name": "dse_practical_assessment_ntsinzifrancois",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/assapkibasha/DSE_PRACTICAL_ASSESSMENT_NtsinziFrancois.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/assapkibasha/DSE_PRACTICAL_ASSESSMENT_NtsinziFrancois/issues"
+  },
+  "homepage": "https://github.com/assapkibasha/DSE_PRACTICAL_ASSESSMENT_NtsinziFrancois#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.16.0",
+    "nodemon": "^3.1.11"
+  }
+}

@@ -1,0 +1,31 @@
+USE NyabugogoPMS;
+
+CREATE TABLE IF NOT EXISTS `User` (
+  userId INT AUTO_INCREMENT PRIMARY KEY,
+  fullName VARCHAR(100) NOT NULL,
+  phone VARCHAR(20) NOT NULL UNIQUE,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  passwordHash VARCHAR(255) NOT NULL,
+  role ENUM('MANAGER','DRIVER') NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Vehicle (
+  vehicleId INT AUTO_INCREMENT PRIMARY KEY,
+  plateNumber VARCHAR(20) NOT NULL UNIQUE,
+  vehicleType VARCHAR(30) NOT NULL,
+  userId INT NOT NULL,
+  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_vehicle_user FOREIGN KEY (userId) REFERENCES `User`(userId)
+);
+
+CREATE TABLE IF NOT EXISTS ParkingRecord (
+  recordId INT AUTO_INCREMENT PRIMARY KEY,
+  entryTime DATETIME NOT NULL,
+  exitTime DATETIME NULL,
+  totalHours INT NULL,
+  totalAmount DECIMAL(10,2) NULL,
+  vehicleId INT NOT NULL,
+  recordedBy INT NOT NULL,
+  CONSTRAINT fk_pr_vehicle FOREIGN KEY (vehicleId) REFERENCES Vehicle(vehicleId),
+  CONSTRAINT fk_pr_recordedby FOREIGN KEY (recordedBy) REFERENCES `User`(userId)
+);
